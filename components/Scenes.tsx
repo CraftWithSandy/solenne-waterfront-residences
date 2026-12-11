@@ -107,11 +107,11 @@ function Room({ room }: RoomSceneProps) {
       <mesh position={[0, 1.4, -3]} material={wall}><planeGeometry args={[10, 6]} /></mesh>
       <mesh position={[-5, 1.4, 0]} rotation={[0, Math.PI / 2, 0]} material={wall}><planeGeometry args={[6, 10]} /></mesh>
       <mesh position={[5, 1.4, 0]} rotation={[0, -Math.PI / 2, 0]} material={wall}><planeGeometry args={[6, 10]} /></mesh>
-      <mesh position={[0, 1.4, 3]} rotation={[0, Math.PI, 0]}>
+      <mesh position={[0, 1.4, -2.96]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[4.2, 4.8]} />
         <meshStandardMaterial color="#81999a" roughness={0.25} metalness={0.1} />
       </mesh>
-      <mesh position={[0, 1.5, 2.96]}>
+      <mesh position={[0, 1.5, -2.94]}>
         <planeGeometry args={[3.6, 4.2]} />
         <meshBasicMaterial color="#b9ced0" />
       </mesh>
@@ -141,12 +141,12 @@ function Room({ room }: RoomSceneProps) {
 
 export function RoomScene({ room }: RoomSceneProps) {
   return (
-    <Canvas style={{ width: "100%", height: "100%" }} onCreated={syncCanvasSize} camera={{ position: [0, 0.2, 0.15], fov: 76 }}>
+    <Canvas style={{ width: "100%", height: "100%" }} onCreated={syncCanvasSize} camera={{ position: [0, 0.85, 3.8], fov: 76 }}>
       <color attach="background" args={["#d9d4ca"]} />
       <ambientLight intensity={1.6} />
       <directionalLight position={[2, 4, 2]} intensity={2.2} />
       <Room room={room} />
-      <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={0.45} maxPolarAngle={2.2} rotateSpeed={-0.45} />
+      <OrbitControls target={[0, -0.25, 0]} enablePan={false} enableZoom={false} minPolarAngle={0.35} maxPolarAngle={2.45} rotateSpeed={-0.45} />
     </Canvas>
   );
 }
