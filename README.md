@@ -50,7 +50,7 @@ Deploy the frontend to Vercel (root directory: repository root, build command: `
 
 ## 3D and visual assets
 
-The building, landscaping, apartment plan, and two interior scenes are custom Three.js geometry and CSS illustrations created for this project. No third-party 3D models, panorama images, or licensed visual assets are included.
+The building, landscaping, apartment plan, and two interior scenes are custom Three.js geometry and CSS illustrations created for this project. No third-party 3D models or panorama images are included. The interface uses DM Sans and Playfair Display, served by Google Fonts; both typefaces are distributed under the SIL Open Font License.
 
 ## Notes
 
