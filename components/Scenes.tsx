@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
+import { Canvas, type RootState } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useMemo } from "react";
 import * as THREE from "three";
@@ -12,6 +12,11 @@ type BuildingSceneProps = {
 
 const floorCount = 16;
 const floorHeight = 0.29;
+
+function syncCanvasSize({ gl, setSize }: RootState) {
+  const bounds = gl.domElement.parentElement?.getBoundingClientRect();
+  if (bounds?.width && bounds.height) setSize(bounds.width, bounds.height, bounds.top, bounds.left);
+}
 
 function Tower({ selectedFloor, mode }: BuildingSceneProps) {
   const floors = useMemo(() => Array.from({ length: floorCount }, (_, index) => index + 1), []);
@@ -79,7 +84,7 @@ function Tower({ selectedFloor, mode }: BuildingSceneProps) {
 
 export function BuildingScene({ selectedFloor, mode }: BuildingSceneProps) {
   return (
-    <Canvas shadows dpr={[1, 1.6]} camera={{ position: [8.4, 6.4, 10.5], fov: 34 }}>
+    <Canvas shadows dpr={[1, 1.6]} style={{ width: "100%", height: "100%" }} onCreated={syncCanvasSize} camera={{ position: [8.4, 6.4, 10.5], fov: 34 }}>
       <color attach="background" args={[mode === "night" ? "#172523" : mode === "dusk" ? "#d8cfc0" : "#dce8e7"]} />
       <ambientLight intensity={mode === "night" ? 0.75 : 1.35} />
       <directionalLight position={[6, 9, 5]} intensity={mode === "night" ? 2 : 3.2} castShadow />
@@ -136,7 +141,7 @@ function Room({ room }: RoomSceneProps) {
 
 export function RoomScene({ room }: RoomSceneProps) {
   return (
-    <Canvas camera={{ position: [0, 0.2, 0.15], fov: 76 }}>
+    <Canvas style={{ width: "100%", height: "100%" }} onCreated={syncCanvasSize} camera={{ position: [0, 0.2, 0.15], fov: 76 }}>
       <color attach="background" args={["#d9d4ca"]} />
       <ambientLight intensity={1.6} />
       <directionalLight position={[2, 4, 2]} intensity={2.2} />
